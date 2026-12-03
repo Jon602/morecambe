@@ -887,26 +887,45 @@
     body.theme-lancaster #mobile-menu a.js-directions.mobile-link:hover { background: #1d1a33 !important; }
   </style>
   <style>
-    /* ===== Faint black & white background image =====
-       Put your image next to index.html as bg-texture.jpg (or change the URL below).
-       --bg-image-opacity: 0.04 = barely there, 0.10 = clearly visible. */
-    :root { --bg-image-opacity: 0.16; }
+    /* ===== Blotchy two-colour gradient background (replaces the old photo texture) =====
+       Morecambe: light brown + light orange. Lancaster: light green + light pink.
+       Tweak the colours below, or the blotch sizes/positions in body::before. */
+    :root {
+      --blot-a: rgba(214,178,140,.55);  /* light brown  */
+      --blot-b: rgba(250,196,130,.55);  /* light orange */
+      --page-base: #fcf4e8;
+    }
+    body.theme-lancaster {
+      --blot-a: rgba(168,214,186,.60);  /* light green */
+      --blot-b: rgba(247,184,194,.55);  /* light pink  */
+      --page-base: #f8f4f1;
+    }
+    html body:not(.theme-lancaster), html body.theme-lancaster { background-color: var(--page-base) !important; position: relative; }
     body::before {
       content: "";
-      position: fixed;
-      inset: 0;
+      position: absolute;
+      top: 0; left: 0; width: 100%; height: 100%;
       z-index: -1;
       pointer-events: none;
-      background: url('bg-texture.jpg') 62% 50% / cover no-repeat;
-      filter: grayscale(1);
-      opacity: var(--bg-image-opacity);
+      background:
+        radial-gradient(ellipse 720px 560px at 8% 3%,   var(--blot-a), transparent 70%),
+        radial-gradient(ellipse 640px 700px at 92% 7%,  var(--blot-b), transparent 70%),
+        radial-gradient(ellipse 800px 520px at 55% 14%, var(--blot-a), transparent 72%),
+        radial-gradient(ellipse 600px 640px at 18% 26%, var(--blot-b), transparent 70%),
+        radial-gradient(ellipse 760px 600px at 85% 34%, var(--blot-a), transparent 70%),
+        radial-gradient(ellipse 680px 520px at 40% 44%, var(--blot-b), transparent 72%),
+        radial-gradient(ellipse 620px 680px at 6%  55%, var(--blot-a), transparent 70%),
+        radial-gradient(ellipse 780px 560px at 78% 62%, var(--blot-b), transparent 70%),
+        radial-gradient(ellipse 700px 600px at 30% 72%, var(--blot-a), transparent 72%),
+        radial-gradient(ellipse 640px 640px at 95% 82%, var(--blot-a), transparent 70%),
+        radial-gradient(ellipse 760px 520px at 12% 90%, var(--blot-b), transparent 70%),
+        radial-gradient(ellipse 800px 560px at 62% 96%, var(--blot-b), transparent 72%);
     }
   </style>
   <style>
     /* Hero used to fade into a solid cream/lilac colour at its bottom edge, which hid the background image
        and left a hard line where it met the Menu section. Now it fades to transparent so the image runs through. */
-    body .hero-section { background: linear-gradient(to bottom, rgba(246,233,208,.4), transparent) !important; }
-    body.theme-lancaster .hero-section { background: linear-gradient(to bottom, rgba(149,190,171,.45), transparent) !important; }
+    html body .hero-section, html body:not(.theme-lancaster) .hero-section, html body.theme-lancaster .hero-section { background: transparent !important; }
   </style>
   <style>
     /* Header Directions button uses the location's accent color. */
