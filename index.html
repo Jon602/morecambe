@@ -1773,15 +1773,15 @@
             <div class="stats-border pt-8 border-t border-brand-orange/20 grid grid-cols-3 gap-4 max-w-lg mx-auto lg:mx-0 text-center transition-colors duration-400">
               <a href="#gelato" class="block hover:opacity-70 transition-opacity">
                 <div class="stat-num-1 text-2xl font-bold text-brand-brown transition-colors duration-400">Gelato</div>
-                <div id="stat-flavours-label" class="stat-label text-xs text-brand-muted transition-colors duration-400">25 Flavours, 4 Vegan</div>
-              </a>
-              <a href="#puddings" class="block hover:opacity-70 transition-opacity">
-                <div class="stat-num-1 text-2xl font-bold text-brand-brown transition-colors duration-400">Puddings</div>
-                <div class="stat-label text-xs text-brand-muted transition-colors duration-400">Hot puddings with a scoop of gelato</div>
+                <div id="stat-flavours-label" class="stat-label text-xs text-brand-muted transition-colors duration-400">25 Flavours, handmade in Morecambe</div>
               </a>
               <a href="#hot-drinks" class="block hover:opacity-70 transition-opacity">
-                <div class="stat-num-1 text-2xl font-bold text-brand-brown transition-colors duration-400">Drinks</div>
-                <div class="stat-label text-xs text-brand-muted transition-colors duration-400">Barista coffee, milkshakes &amp; more</div>
+                <div class="stat-num-1 text-2xl font-bold text-brand-brown transition-colors duration-400">Coffee</div>
+                <div class="stat-label text-xs text-brand-muted transition-colors duration-400">Full barista menu: latte, cappuccino, mocha &amp; more</div>
+              </a>
+              <a href="#cold-drinks" class="block hover:opacity-70 transition-opacity">
+                <div class="stat-num-1 text-2xl font-bold text-brand-brown transition-colors duration-400">Milkshakes</div>
+                <div class="stat-label text-xs text-brand-muted transition-colors duration-400">Any gelato flavour, made into a milkshake</div>
               </a>
             </div>
           </div>
@@ -2389,7 +2389,7 @@
       }
 
       const totalCount = data.gelato.length + GUEST_FLAVOUR_COUNT + data.vegan.length;
-      if (statLabel) statLabel.innerText = `${totalCount} Flavours, ${data.vegan.length} Vegan`;
+      if (statLabel) statLabel.innerText = `${totalCount} Flavours, handmade in Morecambe`;
     }
 
     // Toggle Theme function between Morecambe and Lancaster
