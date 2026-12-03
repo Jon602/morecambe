@@ -1751,7 +1751,7 @@
           
           <div class="lg:col-span-7 text-center lg:text-left space-y-6">
             <h1 class="text-4xl sm:text-5xl lg:text-6xl font-jost text-brand-text leading-tight">
-              Award-winning gelato, <span class="hero-title-line"><span class="hero-title-gradient italic">Handmade, since 2016</span>.</span>
+              Award-winning gelato, <span class="hero-title-line"><span class="hero-title-gradient italic">Handmade, since 2016</span></span>
             </h1>
 
             <p class="hero-subtitle text-base sm:text-lg text-brand-muted max-w-2xl mx-auto lg:mx-0 transition-colors duration-400">
@@ -2897,6 +2897,38 @@
     }
     @media (max-width: 359px) {
       .hero-title-line { white-space: normal; }
+    }
+  </style>
+  <style>
+    /* ===== Hero photo collage: whole collage fits on the first screen (landscape iPad / laptop / desktop) =====
+       The collage is shop photo (2048:1330) over two 3:4 photos, so its height is roughly 1.32 x its width.
+       Instead of letting it grow with the column, its WIDTH is capped from the visible viewport HEIGHT
+       (100svh = height with browser toolbars showing), so the full height always fits under the header,
+       shop banner and flavour strip without scrolling. */
+    /* Flavour marquee sits flush under the nav: remove the gap above it (768px and up) */
+    @media (min-width: 768px) {
+      html body .hero-section { padding-top: 0 !important; }
+    }
+    @media (min-width: 1024px) {
+      .hero-section .flavour-marquee { margin-bottom: 1.25rem; }
+      .hero-section .grid { align-items: start; }
+      .hero-section .hero-graphic { align-self: start; margin-top: .25rem; }
+      .hero-section .hero-graphic > .aspect-square {
+        padding: 0 !important;
+        max-width: none !important;
+        width: 100%;
+        aspect-ratio: auto !important;
+        align-items: flex-start;
+      }
+      .hero-section .hero-photos {
+        /* 12rem = header + shop banner + flavour strip + a little breathing room */
+        --hero-photo-h: calc(100vh - 12rem);
+        --hero-photo-h: calc(100svh - 12rem);
+        width: min(100%, 28rem, max(14rem, calc((var(--hero-photo-h) - .75rem) * .75)));
+        margin-inline: auto;
+      }
+      /* centre the text block against the (now shorter) photo block rather than leaving a gap above it */
+      .hero-section .grid > div:first-child { align-self: center; }
     }
   </style>
 </body>
