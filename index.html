@@ -1770,7 +1770,7 @@
           
           <div class="lg:col-span-7 text-center lg:text-left space-y-6">
             <h1 class="text-4xl sm:text-5xl lg:text-6xl font-jost text-brand-text leading-tight">
-              Award-winning gelato, <span class="hero-title-line"><span class="hero-title-gradient italic">Handmade, since 2016</span></span>
+              <span class="hero-title-award">Award-winning gelato,</span> <span class="hero-title-line"><span class="hero-title-gradient italic">Handmade, since 2016</span></span>
             </h1>
 
             <p class="hero-subtitle text-base sm:text-lg text-brand-muted max-w-2xl mx-auto lg:mx-0 transition-colors duration-400">
@@ -2808,6 +2808,8 @@
     body h1, body h2, body #shop-picker-title { font-family: 'Fraunces', 'Zilla Slab', serif !important; font-weight: 600 !important; letter-spacing: -.02em; }
     body .hero-section h1 { font-size: clamp(2.4rem, 5.2vw, 4.25rem) !important; line-height: 1.1 !important; }
     body .hero-section .hero-subtitle { font-size: 1.15rem; max-width: 34rem; }
+    body:not(.theme-lancaster) .hero-title-award { color: #42362a !important; }
+    body.theme-lancaster .hero-title-award { color: #54488a !important; }
     body:not(.theme-lancaster) .hero-title-gradient { color: #f39200 !important; background: none !important; }
     body.theme-lancaster .hero-title-gradient { color: #f49495 !important; background: none !important; }
 
