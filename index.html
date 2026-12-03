@@ -2931,5 +2931,20 @@
       .hero-section .grid > div:first-child { align-self: center; }
     }
   </style>
+  <style>
+    /* Flavour marquee: pause while hovered (mouse) or held (touch) so a flavour can be read */
+    @media (hover: hover) { .flavour-marquee:hover .flavour-marquee-track { animation-play-state: paused; } }
+    .flavour-marquee.is-paused .flavour-marquee-track { animation-play-state: paused; }
+  </style>
+  <script>
+    (function () {
+      var m = document.querySelector('.flavour-marquee');
+      if (!m) return;
+      var on = function () { m.classList.add('is-paused'); };
+      var off = function () { m.classList.remove('is-paused'); };
+      m.addEventListener('touchstart', on, { passive: true });
+      ['touchend', 'touchcancel'].forEach(function (e) { m.addEventListener(e, off, { passive: true }); });
+    })();
+  </script>
 </body>
 </html>
