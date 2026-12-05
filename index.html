@@ -1787,6 +1787,10 @@
               </a>
             </div>
 
+            <a id="hero-rating" href="#reviews" style="display:none" class="items-center justify-center lg:justify-start gap-2 text-sm font-semibold text-brand-brown hover:underline" aria-label="See our Google reviews">
+              <span class="rev-stars" aria-hidden="true">★</span><span id="hero-rating-text" class="stat-num-1"></span>
+            </a>
+
             <div class="stats-border pt-8 border-t border-brand-orange/20 grid grid-cols-3 gap-4 max-w-lg mx-auto lg:mx-0 text-center transition-colors duration-400">
               <a href="#gelato" class="block hover:opacity-70 transition-opacity">
                 <span class="hero-stat-ico" aria-hidden="true"><i class="fa-solid fa-ice-cream"></i></span><div class="stat-num-1 text-2xl font-bold text-brand-brown transition-colors duration-400">Gelato</div>
@@ -2030,6 +2034,8 @@
                 </div>
               </div>
 
+            <a href="https://www.google.com/maps?cid=1193935189036281103" data-shop="morecambe" target="_blank" rel="noopener" class="js-google-reviews stat-num-1 inline-flex items-center gap-2 text-sm font-semibold text-brand-brown hover:underline mb-5 transition-colors duration-400"><i class="fa-brands fa-google" aria-hidden="true"></i> Read our Google reviews</a>
+
             <div class="stats-border mt-auto pt-4 border-t border-brand-brown/10 flex items-center justify-between transition-colors duration-400">
               <span class="hero-subtitle text-xs text-brand-muted transition-colors duration-400"><i class="fa-solid fa-phone text-brand-orange-text mr-1 stat-num-2 transition-colors duration-400"></i> 01524 419606</span>
               <a href="mailto:info@miogelato.co.uk" class="stat-num-1 text-xs font-bold text-brand-brown hover:underline transition-colors duration-400"><i class="fa-regular fa-envelope mr-1"></i>info@miogelato.co.uk</a>
@@ -2059,6 +2065,8 @@
                 </div>
               </div>
 
+            <a href="https://www.google.com/maps?cid=6837065085081168459" data-shop="lancaster" target="_blank" rel="noopener" class="js-google-reviews stat-num-1 inline-flex items-center gap-2 text-sm font-semibold text-brand-brown hover:underline mb-5 transition-colors duration-400"><i class="fa-brands fa-google" aria-hidden="true"></i> Read our Google reviews</a>
+
             <div class="stats-border mt-auto pt-4 border-t border-brand-brown/10 flex items-center justify-between transition-colors duration-400">
               <span class="hero-subtitle text-xs text-brand-muted transition-colors duration-400"><i class="fa-solid fa-phone text-brand-orange-text mr-1 stat-num-2 transition-colors duration-400"></i> 01524 956682</span>
               <a href="mailto:info@miogelato.co.uk" class="stat-num-1 text-xs font-bold text-brand-brown hover:underline transition-colors duration-400"><i class="fa-regular fa-envelope mr-1"></i>info@miogelato.co.uk</a>
@@ -2069,6 +2077,112 @@
 
       </div>
     </section>
+
+    <!-- ================= REVIEWS ================= -->
+    <style id="reviews-css">
+      .rev-stars { color:#f39200; letter-spacing:.1em; }
+      body.theme-lancaster .rev-stars { color:#d4585d; }
+      .rev-quote { quotes:none; white-space:pre-line; }
+    </style>
+    <section id="reviews" class="reviews-section scroll-mt-28 py-16 sm:py-24 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8" aria-labelledby="reviews-title">
+      <div class="text-center max-w-2xl mx-auto mb-10">
+        <h2 id="reviews-title" class="text-3xl sm:text-4xl font-serif text-brand-text">What Our Customers Say</h2>
+        <p id="reviews-summary" class="hero-subtitle mt-2 text-sm sm:text-base text-brand-muted transition-colors duration-400"></p>
+      </div>
+      <!-- Review cards are rendered here from REVIEWS (see script below) -->
+      <ul id="reviews-grid" class="grid grid-cols-1 md:grid-cols-3 gap-5 mb-10" style="display:none"></ul>
+      <div class="flex flex-col sm:flex-row items-center justify-center gap-3">
+        <a id="reviews-view" href="https://www.google.com/maps?cid=1193935189036281103" target="_blank" rel="noopener" class="btn-primary w-full sm:w-auto px-8 py-3.5 rounded-full text-brand-text bg-brand-orange hover:bg-brand-orange-dark shadow-md hover:shadow-lg transition-all duration-300 font-medium text-center transform hover:-translate-y-0.5">
+          <i class="fa-brands fa-google mr-2" aria-hidden="true"></i><span id="reviews-view-label">Read our Google reviews</span>
+        </a>
+        <a id="reviews-write" href="#" target="_blank" rel="noopener" style="display:none" class="btn-secondary w-full sm:w-auto px-8 py-3.5 rounded-full text-brand-brown bg-white hover:bg-brand-brown-light border border-brand-brown/20 transition-all duration-300 font-medium text-center">
+          <i class="fa-solid fa-pen mr-2" aria-hidden="true"></i>Leave a review
+        </a>
+      </div>
+    </section>
+
+    <script id="reviews-data">
+      /* ===== GOOGLE REVIEWS: edit this block only =====
+         view   : opens the shop's Google listing (reviews)
+         write  : direct "write a review" link. Leave '' until you have it, e.g.
+                  'https://search.google.com/local/writereview?placeid=YOUR_PLACE_ID'
+         rating : e.g. 4.9   (null = hide the rating)
+         count  : e.g. '300+' (null = hide the count)
+      */
+      const GOOGLE = {
+        morecambe: { name: 'Morecambe', view: 'https://www.google.com/maps?cid=1193935189036281103', write: '', rating: null, count: null },
+        lancaster: { name: 'Lancaster', view: 'https://www.google.com/maps?cid=6837065085081168459', write: '', rating: null, count: null }
+      };
+      /* Real reviews only, copied word for word. Example:
+         { name: 'Jane S.', stars: 5, text: 'Best gelato in Morecambe!', when: 'a month ago' }
+         While a list is empty, that shop just shows the Google buttons. */
+      const REVIEWS = {
+        morecambe: [
+          { name: "Andrew Lamb", stars: 5, text: "I've been to this ice cream shop a few times and although a little bit more expensive than some, for that you get incredibly amazing quality, authentic Italian Gelato. A really nice mix of flavours, from the well known to something a little different, two of the more unusual flavours I tried today was the Fig and Mascarpone ice cream, absolutely gorgeous, and the other I had was a dark chocolate sorbet, wow! it was incredible, the best way to describe it was like an icy mousse, with a rich dark chocolate taste, I can guarantee you won't have had anything like it before, the only problem is you'll want another one!" },
+          { name: "Michael White", stars: 5, text: "Amazing Gelato, Amazing coffee and equally amazing service. The gentleman that served us was very friendly and welcoming and we had a lovely chat with one of the regulars. I only wish they were down in the Bath area and not up north." }
+        ],
+        lancaster: [
+          { name: "Vanduö", stars: 5, text: "Found this place by accident but ended up getting a new flavours of gelato I haven't tried before!\n\nThe tiramisu gelato was so good. Rich in flavour and had me wanting more. Staff were lovely and quick service.\n\nI'm definitely going to come back here to try the other exciting flavours!" },
+          { name: "Charlie Mc", stars: 5, text: "Amazing range of flavours and dessert options. Really recommend the hot dessert slices of apple crumble or sticky toffee pudding with a scoop on the side. Generous portions in an authentic setting and great service, can’t wait to go back." }
+        ]
+      };
+
+      function renderReviews(loc) {
+        const g = GOOGLE[loc] || GOOGLE.morecambe;
+        const list = REVIEWS[loc] || [];
+        const hasRating = g.rating != null && g.count != null;
+
+        const summary = document.getElementById('reviews-summary');
+        if (summary) {
+          summary.textContent = hasRating
+            ? `${Number(g.rating).toFixed(1)} \u2605 from ${g.count} Google reviews at our ${g.name} shop`
+            : `See what people are saying about our ${g.name} shop on Google`;
+        }
+
+        const view = document.getElementById('reviews-view');
+        if (view) view.href = g.view;
+        const label = document.getElementById('reviews-view-label');
+        if (label) label.textContent = list.length ? 'Read all reviews on Google' : `Read our ${g.name} Google reviews`;
+        const write = document.getElementById('reviews-write');
+        if (write) { write.style.display = g.write ? '' : 'none'; if (g.write) write.href = g.write; }
+
+        const grid = document.getElementById('reviews-grid');
+        if (grid) {
+          grid.innerHTML = '';
+          grid.className = 'grid grid-cols-1 gap-5 mb-10 mx-auto ' + (list.length === 1 ? 'max-w-xl' : list.length === 2 ? 'md:grid-cols-2 max-w-4xl' : 'md:grid-cols-3');
+          list.forEach(r => {
+            const li = document.createElement('li');
+            li.className = 'card-surface bg-brand-surface rounded-3xl border border-brand-brown/10 shadow-sm p-6 flex flex-col transition-colors duration-400';
+            const n = Math.max(1, Math.min(5, Math.round(r.stars || 5)));
+            const stars = document.createElement('div');
+            stars.className = 'rev-stars text-sm mb-3';
+            stars.setAttribute('role', 'img');
+            stars.setAttribute('aria-label', `${n} out of 5 stars`);
+            stars.textContent = '\u2605'.repeat(n) + '\u2606'.repeat(5 - n);
+            const q = document.createElement('p');
+            q.className = 'rev-quote text-brand-text mb-4 flex-1';
+            q.textContent = '\u201C' + r.text + '\u201D';
+            const who = document.createElement('div');
+            who.className = 'hero-subtitle text-xs text-brand-muted transition-colors duration-400';
+            who.innerHTML = '<i class="fa-brands fa-google mr-1" aria-hidden="true"></i>';
+            who.appendChild(document.createTextNode((r.name || 'Google reviewer') + (r.when ? ' \u00B7 ' + r.when : '')));
+            li.append(stars, q, who);
+            grid.appendChild(li);
+          });
+          grid.style.display = list.length ? '' : 'none';
+        }
+
+        // location-card links + hero badge
+        document.querySelectorAll('.js-google-reviews').forEach(a => {
+          const key = a.dataset.shop; if (GOOGLE[key]) a.href = GOOGLE[key].view;
+        });
+        const badge = document.getElementById('hero-rating');
+        if (badge) {
+          badge.style.display = hasRating ? 'inline-flex' : 'none';
+          if (hasRating) document.getElementById('hero-rating-text').textContent = `${Number(g.rating).toFixed(1)} \u00B7 ${g.count} Google reviews`;
+        }
+      }
+    </script>
 
     <!-- ================= GALLERY ================= -->
     <section id="gallery" class="scroll-mt-28 pt-0 pb-16 sm:pb-24 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8" aria-labelledby="gallery-title">
@@ -2117,6 +2231,7 @@
             <li><a href="#menu" class="hover:text-brand-orange-text transition-colors">Menu</a></li>
             <li><a href="#locations" class="hover:text-brand-orange-text transition-colors">Opening Hours</a></li>
             <li><a href="#gallery" class="js-gallery-link hover:text-brand-orange-text transition-colors">Gallery</a></li>
+            <li><a href="#reviews" class="hover:text-brand-orange-text transition-colors">Reviews</a></li>
             <li><a href="#" class="js-directions hover:text-brand-orange-text transition-colors">Directions</a></li>
             <li><a href="https://allergens.miogelato.co.uk" target="_blank" rel="noopener" class="hover:text-brand-orange-text transition-colors">Allergy Info</a></li>
             <li><a href="wholesale.html" class="hover:text-brand-orange-text transition-colors">Wholesale</a></li>
@@ -2594,6 +2709,7 @@
 
       renderFlavours(loc);
       renderGallery(loc);
+      if (typeof renderReviews === 'function') renderReviews(loc);
 
       if (loc === 'lancaster') {
         document.body.classList.add('theme-lancaster');
