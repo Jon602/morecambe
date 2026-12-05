@@ -2943,7 +2943,8 @@
         /* 12rem = header + shop banner + flavour strip + a little breathing room */
         --hero-photo-h: calc(100vh - 12rem);
         --hero-photo-h: calc(100svh - 12rem);
-        width: min(100%, 28rem, max(14rem, calc((var(--hero-photo-h) - .75rem) * .75)));
+        width: min(100%, 23.4rem, max(12.6rem, calc((var(--hero-photo-h) - 1.25rem) * .675)));
+        margin-top: 1rem;
         margin-inline: auto;
       }
       /* centre the text block against the (now shorter) photo block rather than leaving a gap above it */
@@ -3001,8 +3002,13 @@
     body .hero-section .stats-border > a:hover { opacity:1 !important; transform:translateY(-3px); background:#fff; box-shadow:0 10px 22px rgba(66,54,42,.12); }
     .hero-stat-ico { display:inline-grid; place-items:center; width:2.4rem; height:2.4rem; margin-bottom:.35rem; border-radius:50%; background:var(--h2-or); color:#2f251b; font-size:1rem; }
     body.theme-lancaster .hero-stat-ico { background:#7a6bb0; color:#fff; }
-    body .hero-section .stat-num-1 { font-size:1.3rem !important; }
-    body .hero-section .stat-label { color:#3a2e23 !important; font-size:.92rem !important; line-height:1.3 !important; }
+    body .hero-section .stat-num-1 { font-size:1.3rem !important; font-weight:700 !important; }
+    body .hero-section .stat-label { color:#3a2e23 !important; font-size:.92rem !important; line-height:1.3 !important; font-weight:600 !important; }
+    body.theme-lancaster .hero-section .stat-label { color:#2b2545 !important; }
+    /* Hero stat headings + descriptions match the top bar colour for each shop */
+    body:not(.theme-lancaster) .hero-section .stat-num-1,
+    body:not(.theme-lancaster) .hero-section .stat-label { color:#42362a !important; }
+    body.theme-lancaster .hero-section .stat-num-1 { color:#54488a !important; }
     body.theme-lancaster .hero-section .stat-label { color:#2b2545 !important; }
     /* Flavour ticker: soft edge fades */
     .flavour-marquee { -webkit-mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent); mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent); }
@@ -3041,6 +3047,7 @@
     html body.theme-lancaster .hero-section a.btn-secondary:hover { background:#3d375e !important; color:#fff !important; }
     /* Tighter, more cohesive collage */
     html body .hero-section .hero-photos { gap:.5rem !important; padding:0 !important; }
+    @media (min-width:1024px) { html body .hero-section .hero-photos { gap:1.25rem !important; } }
 
     /* v2.2: underline drawn as a separate layer strictly beneath the text */
     html body .hero-title-gradient, html body.theme-lancaster .hero-title-gradient { background:none !important; background-image:none !important; position:relative; display:inline-block; padding-bottom:.3em !important; }
@@ -3077,8 +3084,9 @@
     body .hero-section .hero-subtitle, body .hero-section .stat-label { text-wrap:balance; }
     @media (min-width:1024px) {
       /* even rhythm: same gap under the shop photo and between the two lower photos */
-      html body .hero-section .hero-photos .hero-photo-gelato { transform:rotate(2deg) !important; }
-      html body .hero-section .hero-photos .hero-photo-cone { transform:rotate(-2deg) !important; }
+      html body .hero-section .hero-photos .hero-photo-shop { transform:rotate(-2deg) !important; margin-bottom:.35rem; }
+      html body .hero-section .hero-photos .hero-photo-gelato { transform:rotate(1.75deg) !important; }
+      html body .hero-section .hero-photos .hero-photo-cone { transform:rotate(-1.5deg) !important; }
       html body .hero-section .hero-photos .hero-photo:hover { transform:rotate(0deg) scale(1.03) !important; }
       html body .hero-section { padding-bottom:1.75rem !important; }
     }
