@@ -5,43 +5,12 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>miogelato - Handcrafted Artisanal Gelato</title>
   <link rel="icon" type="image/png" href="circle.png">
-  <!-- Tailwind CSS via CDN -->
-  <script src="https://cdn.tailwindcss.com"></script>
-  <script>
-    tailwind.config = {
-      theme: {
-        extend: {
-          colors: {
-            brand: {
-              brown: '#42362a',
-              'brown-dark': '#42362a',
-              'brown-light': '#f6e9d0',
-              orange: '#f39200',
-              'orange-dark': '#d97f00',
-              'orange-text': '#b35f00',
-              'orange-light': '#fdf0d8',
-              cream: '#fbf3e2',
-              bg: '#fdf8ee',
-              surface: '#fffdf8',
-              text: '#42362a',
-              muted: '#7a6c5d'
-            }
-          },
-          fontFamily: {
-            sans: ['Zilla Slab', 'serif'],
-            serif: ['Zilla Slab', 'serif'],
-            mono: ['Zilla Slab', 'serif']
-          }
-        }
-      }
-    }
-  </script>
-  <!-- FontAwesome Icons -->
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
-  <!-- Google Fonts -->
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Zilla+Slab:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400;1,500&display=swap" rel="stylesheet">
+  <!-- Self-hosted fonts + icon subset (replaces Google Fonts and the Font Awesome CDN) -->
+  <link rel="preload" href="assets/fonts/zilla-slab-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/zilla-slab-500-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/fraunces-opsz.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/montserrat-600-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="assets/css/vendor.css">
 
   <style>
     /* Zilla Slab runs small, so scale the root size up (all rem sizes follow) */
@@ -990,7 +959,6 @@
       .scroll-mt-32, .scroll-mt-28 { scroll-margin-top: 3.18rem !important; }
     }
   </style>
-  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
   <style>
     /* Header text only: DM Sans (clean, modern, easy to read small). Rest of the site stays Zilla Slab. */
     header #main-nav a { font-family: 'DM Sans', 'Zilla Slab', sans-serif !important; font-weight: 600 !important; letter-spacing: .005em; -webkit-font-smoothing: antialiased; }
@@ -1356,7 +1324,6 @@
       #loc-toggle.loc-switch { grid-column: 2; justify-self: end; }
     }
   </style>
-  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;600&display=swap" rel="stylesheet">
   <style>
     /* Header text: Montserrat, all caps, smaller */
     html body header #main-nav a,
@@ -1663,6 +1630,7 @@
       #menu .menu-quick-link:nth-last-child(2) { grid-column: 1 / -1; }
     }
   </style>
+  <link rel="stylesheet" href="assets/css/tailwind.css">
 </head>
 <body class="antialiased selection:bg-brand-orange/30 selection:text-brand-brown-dark">
 
@@ -1671,19 +1639,19 @@
     <div id="shop-picker-panel" tabindex="-1" class="w-full max-w-md max-h-full overflow-y-auto rounded-3xl bg-brand-bg shadow-2xl p-6 sm:p-8 text-center scale-95 transition-transform duration-300">
 
       <div class="inline-block mb-5">
-        <img src="miomore.png" alt="miogelato" class="block h-12 sm:h-16 w-auto px-1 py-0.5">
+        <img src="miomore.png" alt="miogelato" loading="lazy" decoding="async" class="block h-12 sm:h-16 w-auto px-1 py-0.5">
       </div>
 
       <h2 id="shop-picker-title" class="text-3xl sm:text-4xl font-serif font-medium text-brand-text">Select Your Store</h2>
 
       <div class="mt-6 flex flex-col gap-3">
         <button type="button" id="shop-picker-first" onclick="chooseShop('morecambe')" class="shop-choice shop-choice-m">
-          <img class="shop-choice-icon" src="smalltub.png" alt="" aria-hidden="true">
+          <img class="shop-choice-icon" src="smalltub.png" alt="" aria-hidden="true" loading="lazy" decoding="async">
           <span class="shop-choice-name">Morecambe</span>
         </button>
 
         <button type="button" onclick="chooseShop('lancaster')" class="shop-choice shop-choice-l">
-          <img class="shop-choice-icon" src="smallcone.png" alt="" aria-hidden="true">
+          <img class="shop-choice-icon" src="smallcone.png" alt="" aria-hidden="true" loading="lazy" decoding="async">
           <span class="shop-choice-name">Lancaster</span>
         </button>
       </div>
@@ -1812,14 +1780,14 @@
             <div class="relative w-full max-w-md aspect-square flex items-center justify-center p-6">
               <img id="hero-tub-img" src="tub.png" alt="Mio Gelato Tub" class="relative z-10 w-full max-w-xs" style="opacity:0;transition:opacity .25s ease" />
               <div id="hero-photos" class="hero-photos" hidden>
-                <img class="hero-photo hero-photo-shop" src="lancaster-shop.jpg" alt="The miogelato shopfront on New Street, Lancaster" loading="eager">
-                <img class="hero-photo hero-photo-gelato" src="lancaster-gelato.jpg" alt="Fresh handmade gelato in the Lancaster display counter" loading="eager">
-                <img class="hero-photo hero-photo-cone" src="lancaster-cone.jpg" alt="A three-scoop gelato cone with a miogelato wafer" loading="eager">
+                <img class="hero-photo hero-photo-shop" src="lancaster-shop.jpg" alt="The miogelato shopfront on New Street, Lancaster" loading="lazy" decoding="async">
+                <img class="hero-photo hero-photo-gelato" src="lancaster-gelato.jpg" alt="Fresh handmade gelato in the Lancaster display counter" loading="lazy" decoding="async">
+                <img class="hero-photo hero-photo-cone" src="lancaster-cone.jpg" alt="A three-scoop gelato cone with a miogelato wafer" loading="lazy" decoding="async">
               </div>
               <div id="hero-photos-morecambe" class="hero-photos hero-photos-morecambe" hidden>
-                <img class="hero-photo hero-photo-shop" src="morecambe-shop.jpg" alt="The miogelato shopfront on Marine Road Central, Morecambe" loading="eager">
-                <img class="hero-photo hero-photo-gelato" src="morecambe-cup.jpg" alt="A cup of mint choc chip and berry gelato with a wafer roll" loading="eager">
-                <img class="hero-photo hero-photo-cone" src="morecambe-cone.jpg" alt="A strawberry gelato cone with a miogelato wafer" loading="eager">
+                <img class="hero-photo hero-photo-shop" src="morecambe-shop.jpg" alt="The miogelato shopfront on Marine Road Central, Morecambe" loading="lazy" decoding="async">
+                <img class="hero-photo hero-photo-gelato" src="morecambe-cup.jpg" alt="A cup of mint choc chip and berry gelato with a wafer roll" loading="lazy" decoding="async">
+                <img class="hero-photo hero-photo-cone" src="morecambe-cone.jpg" alt="A strawberry gelato cone with a miogelato wafer" loading="lazy" decoding="async">
               </div>
             </div>
           </div>
@@ -2218,7 +2186,7 @@
         
         <div class="md:col-span-2 space-y-4">
           <a id="footer-logo-container" href="#" class="inline-block bg-brand-cream rounded-2xl px-4 py-2 transition-colors duration-300">
-            <img id="footer-logo-img" src="miomorefooter.png" alt="miogelato Morecambe" class="block h-10 sm:h-14 w-auto">
+            <img id="footer-logo-img" src="miomorefooter.png" alt="miogelato Morecambe" loading="lazy" decoding="async" class="block h-10 sm:h-14 w-auto">
           </a>
           <p class="text-xs text-gray-400 max-w-sm leading-relaxed">
             Award-winning gelato created in Morecambe, since 2016. Handmade beside the seaside!
@@ -2916,7 +2884,6 @@
   </script>
 
   <!-- ===== Fresh look: final override layer ===== -->
-  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&display=swap" rel="stylesheet">
   <style id="fresh-look">
     :root { --fl-ink: #2b2540; --fl-pink: #f49495; --fl-lilac: #7a6bb0; --fl-mint: #cfe6da; --fl-cream: #fff8f1; }
     body h1, body h2, body #shop-picker-title { font-family: 'Fraunces', 'Zilla Slab', serif !important; font-weight: 600 !important; letter-spacing: -.02em; }
