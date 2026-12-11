@@ -1475,6 +1475,14 @@
     html body.theme-lancaster footer div[class*="border-"] { border-color: #ffffff !important; }
   </style>
   <style>
+    /* Footer: pull the tagline up under the logo to leave room for the opening hours */
+    html body footer #footer-logo-container { display: block; width: fit-content; padding-top: 0 !important; padding-bottom: 0 !important; line-height: 0; }
+    html body footer #footer-logo-container + p { margin-top: .25rem !important; }
+    /* Left column stretches to the height of the Navigation list; the hours sit at its bottom, nearest the divider */
+    html body footer .grid > div:first-child { display: flex; flex-direction: column; align-items: flex-start; }
+    html body footer #footer-hours { margin-top: auto !important; padding-top: 1.5rem !important; width: 100%; }
+  </style>
+  <style>
     /* ===== Readability + mobile polish (keep this block last so it wins) ===== */
 
     /* 1. Hero subheading: darker, regular weight, soft light halo so it stays legible over the photo */
@@ -2191,6 +2199,10 @@
           <p class="text-xs text-gray-400 max-w-sm leading-relaxed">
             Award-winning gelato created in Morecambe, since 2016. Handmade beside the seaside!
           </p>
+          <div id="footer-hours" class="pt-2">
+            <h4 class="text-xs font-bold text-gray-300 uppercase tracking-wider mb-2">Opening Hours <span id="footer-hours-shop" class="font-normal normal-case tracking-normal text-gray-400"></span></h4>
+            <ul id="footer-hours-list" class="space-y-1 text-xs text-gray-400 max-w-xs"></ul>
+          </div>
         </div>
 
         <div>
@@ -2663,6 +2675,29 @@
       try { localStorage.setItem(SHOP_KEY, loc); } catch (e) {}
     }
 
+    // Footer opening hours: copied from the matching location card so the hours only need editing in one place
+    function updateFooterHours(loc) {
+      const list = document.getElementById('footer-hours-list');
+      const label = document.getElementById('footer-hours-shop');
+      const src = document.querySelector('#loc-card-' + loc + ' .loc-hours');
+      if (!list || !src) return;
+      list.innerHTML = '';
+      src.querySelectorAll(':scope > div').forEach(row => {
+        const spans = row.querySelectorAll('span');
+        if (spans.length < 2) return;
+        const li = document.createElement('li');
+        li.className = 'flex justify-between gap-4';
+        const day = document.createElement('span');
+        day.textContent = spans[0].textContent;
+        const time = document.createElement('span');
+        time.className = 'text-gray-300';
+        time.textContent = spans[1].textContent;
+        li.appendChild(day); li.appendChild(time);
+        list.appendChild(li);
+      });
+      if (label) label.textContent = '(' + (loc === 'lancaster' ? 'Lancaster' : 'Morecambe') + ')';
+    }
+
     function setTheme(loc) {
       saveShop(loc);
       const morecambeBtn = document.getElementById('loc-morecambe-btn');
@@ -2681,6 +2716,7 @@
 
       if (loc === 'lancaster') {
         document.body.classList.add('theme-lancaster');
+        updateFooterHours('lancaster');
 
         // Swap hero image and top-left logo for Lancaster with blended background container
         setHeroTub('Tublanc.png');
@@ -2701,6 +2737,7 @@
         }
       } else {
         document.body.classList.remove('theme-lancaster');
+        updateFooterHours('morecambe');
 
         // Swap hero image and logos back for Morecambe with cream background container
         setHeroTub('tub.png');
@@ -2809,6 +2846,7 @@
       document.addEventListener('DOMContentLoaded', () => {
         const saved = getSavedShop();
         const forced = /[?&]picker\b/.test(location.search); // add ?picker to the URL to preview the pop-up
+        updateFooterHours('morecambe'); // default until a shop is chosen
         if (saved && !forced) setTheme(saved);
         else open();
       });
