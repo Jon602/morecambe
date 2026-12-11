@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>miogelato - Handcrafted Artisanal Gelato</title>
-  <link rel="icon" type="image/png" href="circle.png">
+  <link rel="icon" id="site-favicon" type="image/png" href="favicon-morecambe.png">
   <!-- Self-hosted fonts + icon subset (replaces Google Fonts and the Font Awesome CDN) -->
   <link rel="preload" href="assets/fonts/zilla-slab-400-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="assets/fonts/zilla-slab-500-normal.woff2" as="font" type="font/woff2" crossorigin>
@@ -2684,6 +2684,7 @@
 
         // Swap hero image and top-left logo for Lancaster with blended background container
         setHeroTub('Tublanc.png');
+        const fav = document.getElementById('site-favicon'); if (fav) fav.href = 'favicon-lancaster.png';
         if (brandLogoImg) { brandLogoImg.src = 'miolanc.png'; brandLogoImg.alt = 'miogelato Lancaster'; }
         if (footerLogoImg) { footerLogoImg.src = 'miolancfooter.png'; footerLogoImg.alt = 'miogelato Lancaster'; }
         if (footerLogoContainer) { footerLogoContainer.className = "inline-block bg-[#faf7fd] rounded-2xl px-4 py-2 border border-[#f49495]/30 shadow-sm transition-colors duration-300"; }
@@ -2703,6 +2704,7 @@
 
         // Swap hero image and logos back for Morecambe with cream background container
         setHeroTub('tub.png');
+        const fav = document.getElementById('site-favicon'); if (fav) fav.href = 'favicon-morecambe.png';
         if (brandLogoImg) { brandLogoImg.src = 'miomore.png'; brandLogoImg.alt = 'miogelato Morecambe'; }
         if (footerLogoImg) { footerLogoImg.src = 'miomorefooter.png'; footerLogoImg.alt = 'miogelato Morecambe'; }
         if (footerLogoContainer) { footerLogoContainer.className = "inline-block bg-white rounded-2xl px-4 py-2 transition-colors duration-300"; }
