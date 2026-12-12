@@ -169,6 +169,14 @@
     html.nav-nodir #mobile-menu a.js-directions.mobile-link { display: flex; }
     html:is(.nav-full, .nav-tight, .nav-tighter, .nav-tiny) #mobile-menu { display: none !important; }
     @media (max-width: 739px) { #main-nav { display: none; } #mobile-menu-btn { display: block; } }
+    .enq-input {
+      width: 100%; box-sizing: border-box; padding: .7rem 1rem; border-radius: .9rem;
+      border: 1px solid rgba(255,255,255,.25); background: #fffdf8; color: #3b312a;
+      font: inherit; font-size: 1rem; line-height: 1.4;
+    }
+    .enq-input::placeholder { color: #7a6c5d; opacity: .8; }
+    .enq-input:focus { outline: 2px solid #f39200; outline-offset: 2px; border-color: transparent; }
+    select.enq-input:invalid { color: #7a6c5d; }
   </style>
 </head>
 <body class="antialiased selection:bg-brand-orange/30 selection:text-brand-brown-dark">
@@ -234,7 +242,7 @@
           Retail our gelato from your shop, café or kiosk. More than thirty flavours across two ranges, made by hand in Morecambe and supplied in 4L &lsquo;Napoli&rsquo; tubs that yield about 30 scoops each.
         </p>
         <div class="pt-2 flex flex-col sm:flex-row items-center justify-center gap-3">
-          <a href="mailto:info@miogelato.co.uk?subject=wholesale%20enquiry" class="w-full sm:w-auto px-8 py-4 rounded-full text-brand-text bg-brand-orange hover:bg-brand-orange-dark shadow-md transition-all font-medium">Email us to enquire</a>
+          <a href="#enquire" class="w-full sm:w-auto px-8 py-4 rounded-full text-brand-text bg-brand-orange hover:bg-brand-orange-dark shadow-md transition-all font-medium">Send an enquiry</a>
           <a href="#ranges" class="w-full sm:w-auto px-8 py-4 rounded-full text-brand-brown bg-white hover:bg-brand-brown-light border border-brand-brown/20 transition-all font-medium">See ranges and prices</a>
         </div>
       </div>
@@ -390,14 +398,80 @@
 
     <!-- Enquire -->
     <section id="enquire" class="scroll-mt-hdr max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 pb-20">
-      <div class="bg-brand-brown-dark text-white rounded-3xl p-8 sm:p-12 text-center space-y-5">
-        <h2 class="text-3xl sm:text-4xl font-medium">Want to try some samples?</h2>
-        <p class="text-white/80 max-w-xl mx-auto leading-relaxed">
-          Email us for more information or to arrange samples, and we&rsquo;ll get back to you.
+      <div class="bg-brand-brown-dark text-white rounded-3xl p-8 sm:p-12 space-y-8">
+        <div class="text-center space-y-4">
+          <h2 class="text-3xl sm:text-4xl font-medium">Want to try some samples?</h2>
+          <p class="text-white/80 max-w-xl mx-auto leading-relaxed">
+            Tell us a little about your business and where you are, and we&rsquo;ll get back to you.
+          </p>
+        </div>
+
+        <form id="enquiry-form" action="https://api.web3forms.com/submit" method="POST" class="max-w-2xl mx-auto text-left space-y-5">
+          <!-- Web3Forms public access key (safe in client-side code) -->
+          <input type="hidden" name="access_key" value="f5d406e8-e51f-41de-b82e-21302fb5c36e">
+          <input type="hidden" name="subject" value="Wholesale enquiry from miogelato.co.uk">
+          <input type="hidden" name="from_name" value="miogelato wholesale form">
+          <!-- Spam trap: real visitors never see or tick this -->
+          <input type="checkbox" name="botcheck" tabindex="-1" autocomplete="off" style="display:none">
+
+          <div class="grid sm:grid-cols-2 gap-5">
+            <div>
+              <label for="f-business" class="block text-sm font-medium mb-1.5">Business name</label>
+              <input id="f-business" name="business" type="text" required autocomplete="organization" class="enq-input">
+            </div>
+            <div>
+              <label for="f-name" class="block text-sm font-medium mb-1.5">Your name</label>
+              <input id="f-name" name="name" type="text" required autocomplete="name" class="enq-input">
+            </div>
+            <div>
+              <label for="f-email" class="block text-sm font-medium mb-1.5">Email</label>
+              <input id="f-email" name="email" type="email" required autocomplete="email" class="enq-input">
+            </div>
+            <div>
+              <label for="f-phone" class="block text-sm font-medium mb-1.5">Phone <span class="text-white/60 font-normal">(optional)</span></label>
+              <input id="f-phone" name="phone" type="tel" autocomplete="tel" class="enq-input">
+            </div>
+            <div>
+              <label for="f-type" class="block text-sm font-medium mb-1.5">Type of business</label>
+              <select id="f-type" name="business_type" required class="enq-input">
+                <option value="" selected disabled>Choose one</option>
+                <option>Caf&eacute; or coffee shop</option>
+                <option>Restaurant or pub</option>
+                <option>Farm shop or deli</option>
+                <option>Hotel or B&amp;B</option>
+                <option>Event or catering</option>
+                <option>Other</option>
+              </select>
+            </div>
+            <div>
+              <label for="f-location" class="block text-sm font-medium mb-1.5">Town or postcode area</label>
+              <input id="f-location" name="location" type="text" required placeholder="e.g. Lancaster or LA1" autocomplete="address-level2" class="enq-input">
+            </div>
+          </div>
+
+          <div>
+            <label for="f-message" class="block text-sm font-medium mb-1.5">Anything else we should know? <span class="text-white/60 font-normal">(optional)</span></label>
+            <textarea id="f-message" name="message" rows="4" class="enq-input"></textarea>
+          </div>
+
+          <div class="text-center space-y-3 pt-1">
+            <button id="enq-submit" type="submit" class="inline-flex items-center gap-2 px-8 py-4 rounded-full text-brand-text bg-brand-orange hover:bg-brand-orange-dark transition-colors font-medium">
+              <i class="fa-regular fa-paper-plane" aria-hidden="true"></i><span>Send enquiry</span>
+            </button>
+            <p class="text-xs text-white/60">We&rsquo;ll only use your details to reply to your enquiry.</p>
+            <p id="enq-error" class="text-sm text-brand-brown-light" role="alert" hidden></p>
+          </div>
+        </form>
+
+        <div id="enq-thanks" class="text-center space-y-2" role="status" tabindex="-1" hidden>
+          <i class="fa-regular fa-circle-check text-3xl text-brand-orange" aria-hidden="true"></i>
+          <h3 class="text-2xl font-medium">Thanks, we&rsquo;ve got your enquiry</h3>
+          <p class="text-white/80">We&rsquo;ll be in touch soon to arrange your samples.</p>
+        </div>
+
+        <p class="text-center text-white/80 text-sm">
+          Prefer email? <a href="mailto:info@miogelato.co.uk?subject=wholesale%20enquiry" class="underline underline-offset-4 hover:text-brand-orange">info@miogelato.co.uk</a>
         </p>
-        <a href="mailto:info@miogelato.co.uk?subject=wholesale%20enquiry" class="inline-flex items-center gap-2 px-8 py-4 rounded-full text-brand-text bg-brand-orange hover:bg-brand-orange-dark transition-colors font-medium">
-          <i class="fa-regular fa-envelope" aria-hidden="true"></i>info@miogelato.co.uk
-        </a>
       </div>
     </section>
 
@@ -498,6 +572,28 @@
       var header = document.querySelector('.site-header');
       function onScroll() { header.classList.toggle('is-scrolled', window.scrollY > 8); }
       window.addEventListener('scroll', onScroll, { passive: true }); onScroll();
+    })();
+  </script>
+  <script>
+    // Enquiry form: send in the background and show an inline thank-you
+    (function () {
+      var form = document.getElementById('enquiry-form'); if (!form) return;
+      var btn = document.getElementById('enq-submit'), label = btn.querySelector('span');
+      var err = document.getElementById('enq-error'), thanks = document.getElementById('enq-thanks');
+      form.addEventListener('submit', function (e) {
+        e.preventDefault();
+        err.hidden = true; btn.disabled = true; label.textContent = 'Sending\u2026';
+        fetch(form.action, { method: 'POST', headers: { Accept: 'application/json' }, body: new FormData(form) })
+          .then(function (r) { return r.json(); })
+          .then(function (d) {
+            if (!d.success) throw new Error(d.message || 'failed');
+            form.hidden = true; thanks.hidden = false; thanks.focus();
+          })
+          .catch(function () {
+            err.textContent = 'Sorry, that didn\u2019t send. Please try again, or email info@miogelato.co.uk.';
+            err.hidden = false; btn.disabled = false; label.textContent = 'Send enquiry';
+          });
+      });
     })();
   </script>
 </body>
