@@ -80,7 +80,7 @@
     .bar-social a:hover, .bar-social a:focus-visible { color: #f39200; }
     .site-header { position: fixed; top: var(--location-banner-height); left: 0; right: 0; z-index: 50; }
     .site-header.glass-nav {
-      background: #e2e2e4; border-bottom: 1px solid rgba(0,0,0,.12);
+      background: rgba(255,248,236,.94); border-bottom: 1px solid rgba(217,127,0,.22);
       box-shadow: 0 1px 0 rgba(0,0,0,.08), 0 6px 14px -8px rgba(0,0,0,.22);
       transition: box-shadow .3s ease;
     }
@@ -104,7 +104,8 @@
       padding: .3rem .5rem; color: #42362a; white-space: nowrap; font-weight: 600;
       text-transform: none; letter-spacing: .02em; -webkit-font-smoothing: antialiased; transition: color .2s ease;
     }
-    #main-nav a:hover, #main-nav a:focus-visible { color: #b35f00; text-decoration: underline; text-underline-offset: 4px; }
+    #main-nav a { border-radius: 9999px; padding: .3rem .65rem; transition: background-color .2s ease, color .2s ease; }
+    #main-nav a:hover, #main-nav a:focus-visible { background: #ffffff; color: #b35f00; text-decoration: none; }
     #main-nav a[aria-current="page"] { color: #b35f00; }
     html.nav-tight #main-nav { font-size: .7rem; gap: .6rem; }
     html.nav-tighter #main-nav { font-size: .64rem; gap: .4rem; }
@@ -177,6 +178,11 @@
     .enq-input::placeholder { color: #7a6c5d; opacity: .8; }
     .enq-input:focus { outline: 2px solid #f39200; outline-offset: 2px; border-color: transparent; }
     select.enq-input:invalid { color: #7a6c5d; }
+    /* Footer: opening hours sit at the bottom of the left column (as on index.html) */
+    footer #footer-logo-container { display: block; width: fit-content; line-height: 0; }
+    footer #footer-logo-container + p { margin-top: .25rem; }
+    footer .grid > div:first-child { display: flex; flex-direction: column; align-items: flex-start; }
+    footer #footer-hours { margin-top: auto; padding-top: 1.5rem; width: 100%; }
   </style>
 </head>
 <body class="antialiased selection:bg-brand-orange/30 selection:text-brand-brown-dark">
@@ -488,6 +494,13 @@
           <p class="text-xs text-gray-400 max-w-sm leading-relaxed">
             Award-winning gelato created in Morecambe, since 2016. Hand-made beside the seaside!
           </p>
+          <div id="footer-hours" class="pt-2">
+            <h4 class="text-xs font-bold text-gray-300 uppercase tracking-wider mb-2">Opening Hours <span class="font-normal normal-case tracking-normal text-gray-400">(Morecambe)</span></h4>
+            <ul class="space-y-1 text-xs text-gray-400 max-w-xs">
+              <li class="flex justify-between gap-4"><span>Monday - Friday:</span><span class="text-gray-300">12:00 PM – 4:30 PM</span></li>
+              <li class="flex justify-between gap-4"><span>Saturday - Sunday:</span><span class="text-gray-300">11:00 AM – 4:30 PM</span></li>
+            </ul>
+          </div>
         </div>
 
         <div>
